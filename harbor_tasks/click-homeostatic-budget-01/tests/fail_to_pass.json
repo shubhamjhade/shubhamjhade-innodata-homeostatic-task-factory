@@ -1,0 +1,4 @@
+[
+  "tests/test_homeostatic_factory.py::test_budget_consumption_and_clamping",
+  "tests/test_homeostatic_factory.py::test_critical_floor_raises_click_exception"
+]

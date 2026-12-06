@@ -1,0 +1,4 @@
+[
+  "tests/test_homeostatic_factory.py::test_clamped_frequency_param_bounds",
+  "tests/test_homeostatic_factory.py::test_clamped_frequency_band_classification"
+]

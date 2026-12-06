@@ -1,0 +1,14 @@
+{
+  "author": "Shubham Jhade",
+  "team": "The Synthesis",
+  "repository": "https://github.com/pallets/click.git",
+  "base_commit": "874ca2bc1c30d93a4ac6e36a15ed685eafe89097",
+  "task_count": 5,
+  "generated_packages": [
+    "harbor_tasks\\click-homeostatic-budget-01",
+    "harbor_tasks\\click-clamped-frequency-param-02",
+    "harbor_tasks\\click-valence-modifier-eval-03",
+    "harbor_tasks\\click-homeostatic-decay-04",
+    "harbor_tasks\\click-urgency-tier-command-05"
+  ]
+}

@@ -1,0 +1,17 @@
+version = "1.0"
+
+[metadata]
+task_id = "click-homeostatic-budget-01"
+author = "Shubham Jhade"
+team = "The Synthesis"
+track = "Track 1: Coding Task Factory"
+research_origin = "Homeostatic Hierarchical Intelligence & Frequency-Based AI"
+
+[repository]
+url = "https://github.com/pallets/click.git"
+base_commit = "874ca2bc1c30d93a4ac6e36a15ed685eafe89097"
+test_runner = "pytest"
+
+[verification]
+fail_to_pass = "tests/fail_to_pass.json"
+pass_to_pass = "tests/pass_to_pass.json"

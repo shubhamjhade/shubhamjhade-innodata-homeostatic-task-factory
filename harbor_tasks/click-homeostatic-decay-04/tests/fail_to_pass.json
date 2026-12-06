@@ -1,0 +1,4 @@
+[
+  "tests/test_homeostatic_factory.py::test_homeostatic_restoration_up_and_down",
+  "tests/test_homeostatic_factory.py::test_homeostatic_restoration_at_target"
+]

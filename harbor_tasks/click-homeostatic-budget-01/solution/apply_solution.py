@@ -1,0 +1,7 @@
+from pathlib import Path
+
+target = Path("/workspace/click/src/click/core.py")
+content = target.read_text(encoding="utf-8")
+snippet = '\n    # --- Homeostatic & Frequency Task Factory Extension: 01 ---\n    def set_homeostatic_budget(\n        self, energy: float = 100.0, setpoint: float = 100.0, critical_floor: float = 20.0\n    ) -> None:\n        self.meta["_homeostatic_budget"] = {\n            "energy": max(0.0, min(100.0, float(energy))),\n            "setpoint": float(setpoint),\n            "critical_floor": float(critical_floor),\n        }\n\n    def consume_budget(self, cost: float, label: str = "") -> float:\n        cfg = self.meta.get("_homeostatic_budget")\n        if cfg is None:\n            self.set_homeostatic_budget()\n            cfg = self.meta["_homeostatic_budget"]\n        updated = max(0.0, min(100.0, cfg["energy"] - float(cost)))\n        cfg["energy"] = updated\n        if updated <= cfg["critical_floor"]:\n            raise ClickException(\n                f"Homeostatic critical floor reached ({updated}) during {label or \'operation\'}"\n            )\n        return updated\n\n    def homeostatic_deviation(self) -> float:\n        cfg = self.meta.get("_homeostatic_budget")\n        if cfg is None:\n            return 0.0\n        return abs(cfg["energy"] - cfg["setpoint"])\n'
+if snippet.strip() not in content:
+    target.write_text(content + snippet, encoding="utf-8")

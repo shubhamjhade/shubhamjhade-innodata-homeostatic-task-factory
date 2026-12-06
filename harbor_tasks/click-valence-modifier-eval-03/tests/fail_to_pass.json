@@ -1,0 +1,4 @@
+[
+  "tests/test_homeostatic_factory.py::test_valence_shift_normalization",
+  "tests/test_homeostatic_factory.py::test_valence_shift_clamping"
+]

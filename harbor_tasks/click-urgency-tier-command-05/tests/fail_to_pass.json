@@ -1,0 +1,4 @@
+[
+  "tests/test_homeostatic_factory.py::test_urgency_mode_all_tiers",
+  "tests/test_homeostatic_factory.py::test_urgency_mode_cli_output"
+]

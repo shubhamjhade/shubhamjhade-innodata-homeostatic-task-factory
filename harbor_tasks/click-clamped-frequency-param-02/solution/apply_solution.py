@@ -1,0 +1,7 @@
+from pathlib import Path
+
+target = Path("/workspace/click/src/click/types.py")
+content = target.read_text(encoding="utf-8")
+snippet = '\n\n# --- Homeostatic & Frequency Task Factory Extension: 02 ---\nclass ClampedFrequencyParam(ParamType):\n    name = "frequency"\n\n    def __init__(\n        self, min_val: float = 0.0, max_val: float = 100.0, neutral: float = 50.0\n    ) -> None:\n        self.min_val = float(min_val)\n        self.max_val = float(max_val)\n        self.neutral = float(neutral)\n\n    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> float:\n        if isinstance(value, (int, float)) and not isinstance(value, bool):\n            num = float(value)\n        else:\n            try:\n                num = float(str(value).strip())\n            except ValueError:\n                self.fail(f"{value!r} is not a valid frequency number.", param, ctx)\n        return max(self.min_val, min(self.max_val, num))\n\n    def classify_band(self, value: float) -> str:\n        clamped = self.convert(value, None, None)\n        if clamped <= 20.0:\n            return "CRITICAL"\n        if clamped <= 40.0:\n            return "LOW"\n        if clamped <= 60.0:\n            return "NEUTRAL"\n        if clamped <= 80.0:\n            return "HIGH"\n        return "PEAK"\n'
+if snippet.strip() not in content:
+    target.write_text(content + snippet, encoding="utf-8")
